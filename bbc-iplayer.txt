@@ -1,54 +1,31 @@
-# BBC iPlayer domain list for Pi-hole
+# BBC iPlayer blocklist for Pi-hole
 # Repo: https://github.com/M1XZG/m1xzg-pihole
 # Format: one exact domain per line
-# Use: subscribe to this URL as an ALLOWLIST (Pi-hole v6: Lists > Add allowlist).
-# Adding it with Add blocklist would block iPlayer.
+# Use: subscribe to this URL as a BLOCKLIST (Pi-hole v6: Lists > Add blocklist).
+# Blocks iPlayer playback, its apps and its programme catalogue.
+# Leaves the rest of the BBC (News, Sport, Weather, Sounds, sign-in) alone.
+# Pi-hole only sees hostnames, so the www.bbc.co.uk/iplayer page itself
+# may still open in a browser, but nothing on it will load or play.
 # Updated: 2026-11-29
 
-# Playback and media (Embedded Media Player, live TV, media selector)
-emp.bbci.co.uk
-emp.bbc.co.uk
-open.live.bbc.co.uk
-live.bbc.co.uk
-av-media-sslgate.live.bbc.co.uk
-mm.bidi.bbc.co.uk
+# iPlayer web app code
+iplayer-web.files.bbci.co.uk
 
-# Video CDNs (on-demand and live streams)
+# iPlayer Business Layer (programme catalogue, schedules, user data)
+ibl.api.bbc.co.uk
+ibl.api.bbci.co.uk
+graph.ibl.api.bbc.co.uk
+user.ibl.api.bbc.co.uk
+
+# On-demand video streams and thumbnails
 vod-dash-uk-live.akamaized.net
 vod-hls-uk-live.akamaized.net
 vod-thumb-uk-live.akamaized.net
 vod-dash-uk.live.cf.md.bbci.co.uk
 vod-hls-uk.live.cf.md.bbci.co.uk
+
+# Live TV channel streams (also used by live video on BBC News)
 vs-dash-uk-live.akamaized.net
 vs-hls-uk-live.akamaized.net
 vs-cmaf-pushb-uk.live.cf.md.bbci.co.uk
 vs-hls-push-uk.live.cf.md.bbci.co.uk
-
-# App and UI assets (web code, thumbnails, search)
-bbc.co.uk
-www.bbc.co.uk
-www.bbc.com
-iplayer-web.files.bbci.co.uk
-static.files.bbci.co.uk
-nav.files.bbci.co.uk
-search.files.bbci.co.uk
-ichef.bbci.co.uk
-ichef.bbc.co.uk
-gn-web-assets.api.bbc.com
-
-# APIs and metadata (iPlayer Business Layer, schedules)
-ibl.api.bbc.co.uk
-graph.ibl.api.bbc.co.uk
-a1.api.bbc.co.uk
-rms.api.bbc.co.uk
-
-# Accounts and auth (BBC sign-in, TV Licence checks)
-account.bbc.com
-session.bbc.com
-session.bbc.co.uk
-idcta.api.bbc.co.uk
-
-# Telemetry (blocking these often breaks smart TV apps)
-mybbc-analytics.files.bbci.co.uk
-bbc-reporting-api.app
-nsi.activity.api.bbc.co.uk
