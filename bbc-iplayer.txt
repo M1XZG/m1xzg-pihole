@@ -3,10 +3,14 @@
 # Format: one exact domain per line
 # Use: subscribe to this URL as a BLOCKLIST (Pi-hole v6: Lists > Add blocklist).
 # Blocks iPlayer playback, its apps and its programme catalogue.
-# Leaves the rest of the BBC (News, Sport, Weather, Sounds, sign-in) alone.
-# Pi-hole only sees hostnames, so the www.bbc.co.uk/iplayer page itself
-# may still open in a browser, but nothing on it will load or play.
+# Also blocks www.bbc.co.uk so the www.bbc.co.uk/iplayer page can't open.
+# Pi-hole only sees hostnames, so this takes down BBC News, Sport and
+# Weather and the Sounds website on bbc.co.uk too. www.bbc.com keeps working.
 # Updated: 2026-11-29
+
+# BBC website (serves www.bbc.co.uk/iplayer)
+bbc.co.uk
+www.bbc.co.uk
 
 # iPlayer web app code
 iplayer-web.files.bbci.co.uk

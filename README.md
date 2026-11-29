@@ -6,15 +6,15 @@ Domain lists for [Pi-hole](https://pi-hole.net/).
 
 | File | Type | What it covers |
 | :--- | :--- | :--- |
-| [`bbc-iplayer.txt`](bbc-iplayer.txt) | Blocklist | BBC iPlayer web app, catalogue API, and on-demand and live video streams |
+| [`bbc-iplayer.txt`](bbc-iplayer.txt) | Blocklist | BBC iPlayer web app, catalogue API, on-demand and live video streams, and www.bbc.co.uk |
 
 Each file has one exact domain per line, with `#` comments.
 
 ## Blocking BBC iPlayer
 
-The list blocks iPlayer on browsers, smart TVs, phones and streaming sticks while leaving BBC News, Sport, Weather, Sounds and the BBC sign-in working. Live video on BBC News pages may stop as well, because it comes from the same servers as the iPlayer live channels.
+The list blocks iPlayer on browsers, smart TVs, phones and streaming sticks, including the `https://www.bbc.co.uk/iplayer` page itself.
 
-Pi-hole works on hostnames and never sees the path in a web address, so it can't block `https://www.bbc.co.uk/iplayer` by itself without blocking the whole of `www.bbc.co.uk`. The page may still open, but the programme list and the player won't load.
+Pi-hole works on hostnames and never sees the path in a web address, so blocking that page means blocking the whole of `www.bbc.co.uk`. BBC News, Sport and Weather on bbc.co.uk go down with it, and so does live video on BBC News, which shares servers with the iPlayer live channels. The BBC Sounds website lives at `www.bbc.co.uk/sounds`, so it goes too; `www.bbc.com` keeps working. If you only want the iPlayer page gone in one browser, Chrome and Edge's URLBlocklist policy can block `bbc.co.uk/iplayer` by path instead.
 
 ### Pi-hole v6
 
