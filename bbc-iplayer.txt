@@ -1,6 +1,8 @@
 # BBC iPlayer domain list for Pi-hole
 # Repo: https://github.com/M1XZG/m1xzg-pihole
-# Format: one domain per line (works as a Pi-hole allowlist or blocklist subscription)
+# Format: one exact domain per line
+# Use: subscribe to this URL as an ALLOWLIST (Pi-hole v6: Lists > Add allowlist).
+# Adding it with Add blocklist would block iPlayer.
 # Updated: 2026-11-29
 
 # Playback and media (Embedded Media Player, live TV, media selector)
